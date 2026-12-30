@@ -36,11 +36,38 @@ public final class Main {
             splash.add(subtitle); splash.add(Box.createVerticalStrut(18)); splash.add(note);
             root.add(splash);
             frame.setVisible(true);
-
-            Timer timer = new Timer(2100, event -> showMenu(frame));
+            Timer timer = new Timer(2100, event -> showActivation(frame));
             timer.setRepeats(false);
             timer.start();
         });
+    }
+
+    private static void showActivation(JFrame frame) {
+        String code = JOptionPane.showInputDialog(frame,
+                "Введите одноразовый код Dimonix, выданный сервером:", "Активация",
+                JOptionPane.PLAIN_MESSAGE);
+        if (code == null) { frame.dispose(); return; }
+        new SwingWorker<Boolean, Void>() {
+            @Override protected Boolean doInBackground() throws Exception {
+                return ActivationClient.activate(code);
+            }
+            @Override protected void done() {
+                try {
+                    if (get()) showMenu(frame);
+                    else {
+                        JOptionPane.showMessageDialog(frame, "Код недействителен или уже использован.",
+                                "Активация не выполнена", JOptionPane.WARNING_MESSAGE);
+                        showActivation(frame);
+                    }
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(frame,
+                            "Не удалось связаться с сервером активации. Сервер ещё не настроен или недоступен.\n"
+                                    + ex.getMessage(),
+                            "Сервер активации", JOptionPane.ERROR_MESSAGE);
+                    showActivation(frame);
+                }
+            }
+        }.execute();
     }
 
     private static void showMenu(JFrame frame) {
@@ -58,11 +85,13 @@ public final class Main {
         menu.add(Box.createVerticalGlue()); menu.add(title); menu.add(by);
         menu.add(Box.createVerticalStrut(34));
         addButton(menu, "PLAY", () -> JOptionPane.showMessageDialog(frame,
-                "The 3D world prototype is the next development milestone.", "Play", JOptionPane.INFORMATION_MESSAGE));
+                "Voxel world, biomes, graphics and survival systems are the next implementation milestones.",
+                "Play", JOptionPane.INFORMATION_MESSAGE));
         addButton(menu, "SETTINGS", () -> JOptionPane.showMessageDialog(frame,
                 "Settings will be added in a later milestone.", "Settings", JOptionPane.INFORMATION_MESSAGE));
         addButton(menu, "ABOUT", () -> JOptionPane.showMessageDialog(frame,
-                "An independent Dimonix project. Not affiliated with Mojang or Microsoft.", "About", JOptionPane.INFORMATION_MESSAGE));
+                "Independent Dimonix project. Not affiliated with Mojang or Microsoft.",
+                "About", JOptionPane.INFORMATION_MESSAGE));
         JLabel footer = new JLabel("Windows desktop edition • Java 21+");
         footer.setForeground(new Color(145, 165, 153));
         footer.setAlignmentX(Component.CENTER_ALIGNMENT);
