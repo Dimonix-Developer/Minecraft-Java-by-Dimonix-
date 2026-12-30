@@ -44,8 +44,8 @@ public final class DeviceAuthClient {
                 + "Не подтверждай запрос, если код не совпадает.",
                 "Вход через Chatly ID", JOptionPane.INFORMATION_MESSAGE);
 
-        for (int attempt = 0; attempt < 150; attempt++) {
-            Thread.sleep(2000);
+        for (int attempt = 0; attempt < 100; attempt++) {
+            Thread.sleep(3000);
             String body = "{\"sessionId\":\"" + sessionId + "\",\"deviceSecret\":\"" + deviceSecret + "\"}";
             HttpRequest pollRequest = HttpRequest.newBuilder()
                     .uri(URI.create(API + "/api/device/poll"))
