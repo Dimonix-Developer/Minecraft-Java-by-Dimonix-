@@ -43,8 +43,8 @@ public final class ActivationServer {
             }
             String code = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8)
                     .trim().toUpperCase();
-            reply(exchange, unusedCodes.remove(code) ? 200 : 403,
-                    unusedCodes.contains(code) ? "INVALID" : "ACTIVE");
+            boolean valid = unusedCodes.remove(code);
+            reply(exchange, valid ? 200 : 403, valid ? "ACTIVE" : "INVALID");
         });
         server.start();
         System.out.println("Dimonix activation service listening on port " + port);
