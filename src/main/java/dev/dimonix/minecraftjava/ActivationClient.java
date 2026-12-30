@@ -18,14 +18,14 @@ public final class ActivationClient {
 
     public static boolean hasLicense(String idToken, String game) throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(API + "/api/me"))
+                .uri(URI.create(API + "/api/license/" + game))
                 .timeout(Duration.ofSeconds(20))
                 .header("Authorization", "Bearer " + idToken)
                 .GET().build();
         HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200)
             throw new IOException("Не удалось проверить лицензию (" + response.statusCode() + ").");
-        return response.body().contains("\"game\":\"" + game + "\"");
+        return response.body().contains("\"active\":true");
     }
 
     public static boolean activate(String idToken, String code, String game) throws Exception {
