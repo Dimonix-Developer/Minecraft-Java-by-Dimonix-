@@ -46,3 +46,19 @@ The Java-inspired desktop UI will focus on:
 - Desktop 3D rendering stack
 
 This is a staged roadmap. Features are not considered complete until implemented and tested.
+## Current Windows prototype
+
+The repository now includes a Java desktop shell: a Dimonix-branded startup screen followed by a main menu with Play, Settings and About entries. This is an interface milestone only; the 3D world, player and block mechanics are not implemented yet. The Play entry currently displays a milestone notice.
+
+### Build on Windows
+
+1. Install a 64-bit JDK 21.
+2. Install Gradle 8.10.2 or newer compatible Gradle 8.x.
+3. Open PowerShell in the repository folder and run:
+
+```powershell
+gradle build
+gradle run
+```
+
+A GitHub Actions workflow also builds the project on pushes to `main`; download its JAR artifact from the successful workflow run.
