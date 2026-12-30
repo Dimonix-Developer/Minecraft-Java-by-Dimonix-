@@ -36,35 +36,52 @@ public final class Main {
             splash.add(subtitle); splash.add(Box.createVerticalStrut(18)); splash.add(note);
             root.add(splash);
             frame.setVisible(true);
-            Timer timer = new Timer(2100, event -> showActivation(frame));
+            Timer timer = new Timer(1500, event -> beginActivation(frame));
             timer.setRepeats(false);
             timer.start();
         });
     }
 
-    private static void showActivation(JFrame frame) {
-        String code = JOptionPane.showInputDialog(frame,
-                "Введите одноразовый код Dimonix, выданный сервером:", "Активация",
-                JOptionPane.PLAIN_MESSAGE);
-        if (code == null) { frame.dispose(); return; }
+    private static void beginActivation(JFrame frame) {
+        int choice = JOptionPane.showConfirmDialog(frame,
+                "Для входа в Minecraft Java by Dimonix используй Chatly ID.\n"
+                + "Откроется Dimonix Store, где нужно подтвердить код с экрана игры.",
+                "Chatly ID", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
+        if (choice != JOptionPane.OK_OPTION) { frame.dispose(); return; }
+
+        new SwingWorker<String, Void>() {
+            @Override protected String doInBackground() throws Exception {
+                return DeviceAuthClient.signIn(frame);
+            }
+            @Override protected void done() {
+                try {
+                    String token = get();
+                    String code = JOptionPane.showInputDialog(frame,
+                            "Введи одноразовый код Java из раздела «Мои покупки» Dimonix Store:",
+                            "Активация Minecraft Java", JOptionPane.PLAIN_MESSAGE);
+                    if (code == null) { frame.dispose(); return; }
+                    activateCode(frame, token, code);
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(frame, ex.getCause() == null ? ex.getMessage() : ex.getCause().getMessage(),
+                            "Не удалось войти", JOptionPane.ERROR_MESSAGE);
+                    frame.dispose();
+                }
+            }
+        }.execute();
+    }
+
+    private static void activateCode(JFrame frame, String token, String code) {
         new SwingWorker<Boolean, Void>() {
             @Override protected Boolean doInBackground() throws Exception {
-                return ActivationClient.activate(code);
+                return ActivationClient.activate(token, code, "java");
             }
             @Override protected void done() {
                 try {
                     if (get()) showMenu(frame);
-                    else {
-                        JOptionPane.showMessageDialog(frame, "Код недействителен или уже использован.",
-                                "Активация не выполнена", JOptionPane.WARNING_MESSAGE);
-                        showActivation(frame);
-                    }
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(frame,
-                            "Не удалось связаться с сервером активации. Сервер ещё не настроен или недоступен.\n"
-                                    + ex.getMessage(),
-                            "Сервер активации", JOptionPane.ERROR_MESSAGE);
-                    showActivation(frame);
+                    JOptionPane.showMessageDialog(frame, ex.getCause() == null ? ex.getMessage() : ex.getCause().getMessage(),
+                            "Активация не выполнена", JOptionPane.ERROR_MESSAGE);
+                    beginActivation(frame);
                 }
             }
         }.execute();
