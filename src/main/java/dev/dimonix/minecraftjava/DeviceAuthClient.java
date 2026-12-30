@@ -39,13 +39,8 @@ public final class DeviceAuthClient {
         if (!Desktop.isDesktopSupported()) throw new IOException("На этом компьютере нельзя открыть браузер автоматически.");
         Desktop.getDesktop().browse(URI.create(verificationUrl));
         JOptionPane.showMessageDialog(parent,
-                "В браузере откроется Dimonix Store. Войди через Chatly ID и подтверди запрос.
-
-"
-                + "Сверь код на обоих экранах:
-" + userCode + "
-
-"
+                "В браузере откроется Dimonix Store. Войди через Chatly ID и подтверди запрос.\n\n"
+                + "Сверь код на обоих экранах:\n" + userCode + "\n\n"
                 + "Не подтверждай запрос, если код не совпадает.",
                 "Вход через Chatly ID", JOptionPane.INFORMATION_MESSAGE);
 
