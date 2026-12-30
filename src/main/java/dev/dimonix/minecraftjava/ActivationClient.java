@@ -16,6 +16,17 @@ public final class ActivationClient {
 
     private ActivationClient() {}
 
+    public static boolean hasLicense(String idToken, String game) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(API + "/api/me"))
+                .timeout(Duration.ofSeconds(20))
+                .header("Authorization", "Bearer " + idToken)
+                .GET().build();
+        HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) throw new IOException("Не удалось проверить лицензию (" + response.statusCode() + ").");
+        return response.body().contains("\\"game\\":\\"" + game + "\\"");
+    }
+
     public static boolean activate(String idToken, String code, String game) throws Exception {
         if (idToken == null || idToken.isBlank()) throw new IllegalStateException("Сначала войди через Chatly ID.");
         String cleanCode = code == null ? "" : code.trim();
