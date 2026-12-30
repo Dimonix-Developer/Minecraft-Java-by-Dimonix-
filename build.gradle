@@ -1,0 +1,16 @@
+plugins {
+    id 'application'
+}
+
+group = 'dev.dimonix'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'dev.dimonix.minecraftjava.Main'
+}
