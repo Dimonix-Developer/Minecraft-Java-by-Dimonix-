@@ -1,36 +1,48 @@
 # Minecraft Java by Dimonix
 
-An original Java voxel sandbox project with a Java-Edition-inspired presentation and controls.
+An original Java voxel sandbox game for desktop computers, with a Java-Edition-inspired interface and controls.
 
-> Independent fan-inspired project. Not affiliated with Mojang or Microsoft. It does not include Minecraft's proprietary source code, textures, sounds, or other paid assets.
+> Independent project by Dimonix. Not affiliated with Mojang or Microsoft. It will use original code, branding, UI artwork, textures and sounds—not Minecraft's proprietary files or Xbox branding assets.
+
+## Target platforms
+
+- **Windows PC:** primary target and first release.
+- **Other desktop operating systems:** possible later, if the build and testing pipeline supports them.
+- **No mobile or Xbox target is planned for this Java project.**
+
+## Startup and interface
+
+The game will have an original cinematic console-style startup screen inspired by the presentation of console games. It may use a custom animation, sound and Dimonix logo. It will not reproduce the official Xbox splash screen, logo animation or proprietary audio.
+
+The Java-inspired desktop UI will focus on:
+- Keyboard and mouse controls
+- Compact desktop menus
+- Slot-based hotbar and inventory
+- Video, audio and input settings
 
 ## Planned gameplay
 
-- Procedurally generated block terrain
+- Block-based 3D worlds and procedural terrain
 - First-person movement, camera and collision
-- Block breaking and placement
+- Mining and placing blocks
 - Hotbar, inventory and crafting
 - Survival and Creative modes
-- Health, hunger, day/night and basic creatures
+- Health, hunger, day/night and creatures
 - World save/load
-- Configurable controls and graphics
+- Graphics, audio and control settings
 
-## Java-inspired experience
+## Development roadmap
 
-The target interface follows a desktop-first approach: classic compact menus, keyboard-focused controls, a familiar slot-based HUD and configurable video/input settings. This is an original interface, not a pixel-perfect copy.
-
-## Development stages
-
-1. Rendering foundation, player movement and a small block world
-2. Chunk generation, block interaction and hotbar
-3. Inventory, crafting and world persistence
-4. Survival systems, creatures and sound
-5. UI polish, settings, performance and testing
+1. **Windows prototype:** startup screen, main menu, player, camera and a small block world.
+2. Chunk generation, mining, placement and hotbar.
+3. Inventory, crafting and world persistence.
+4. Survival systems, creatures, sound and settings.
+5. Performance tuning, packaging and Windows testing.
 
 ## Technology
 
 - Java 21+
 - Gradle
-- A lightweight 3D rendering stack will be documented with the first playable build.
+- Desktop 3D rendering stack
 
-The repository will grow in tested, playable stages. The feature list above is a roadmap, not a claim that every feature is already implemented.
+This is a staged roadmap. Features are not considered complete until implemented and tested.
