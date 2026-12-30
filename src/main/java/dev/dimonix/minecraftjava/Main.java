@@ -56,6 +56,7 @@ public final class Main {
             @Override protected void done() {
                 try {
                     String token = get();
+                    if (ActivationClient.hasLicense(token, "java")) { showMenu(frame); return; }
                     String code = JOptionPane.showInputDialog(frame,
                             "Введи одноразовый код Java из раздела «Мои покупки» Dimonix Store:",
                             "Активация Minecraft Java", JOptionPane.PLAIN_MESSAGE);
